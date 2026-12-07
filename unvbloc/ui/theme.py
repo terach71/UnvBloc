@@ -1,0 +1,16 @@
+from kivy.utils import get_color_from_hex as hx
+
+BG = hx("#11111B")
+SURFACE = hx("#191827")
+SURFACE_2 = hx("#211D32")
+PRESSED = hx("#343047")
+TEXT = hx("#FFFFFF")
+MUTED = hx("#A5A1B5")
+PRIMARY = hx("#8B5CF6")
+SECONDARY = hx("#EC4899")
+ACCENT = hx("#C6FF00")
+BLUE = hx("#3B82F6")
+CORAL = hx("#FF7A59")
+OK = hx("#2DD4A0")
+DANGER = hx("#FF5C7A")
+MINE = hx("#8B5CF6")

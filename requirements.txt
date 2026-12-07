@@ -1,0 +1,5 @@
+# Desktop preview (run `python main.py`). Android dependencies live in buildozer.spec.
+kivy>=2.3,<3
+requests>=2.31
+certifi
+keyring>=24        # optional: stores tokens in the macOS Keychain / Windows / Linux keyring

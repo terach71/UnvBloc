@@ -1,0 +1,440 @@
+#:import T unvbloc.ui.theme
+#:import NoTransition kivy.uix.screenmanager.NoTransition
+
+<Surface>:
+    canvas.before:
+        Color:
+            rgba: self.bg_color
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [self.radius]
+
+<Text>:
+    color: T.MUTED if self.muted else T.TEXT
+    size_hint_y: None
+    text_size: self.width, None
+    height: self.texture_size[1]
+    halign: "left"
+    valign: "top"
+    font_size: dp(15)
+
+<OneLine>:
+    color: T.MUTED if self.muted else T.TEXT
+    text_size: self.size
+    halign: "left"
+    valign: "middle"
+    shorten: True
+    shorten_from: "right"
+    font_size: dp(15)
+
+<Chip>:
+    size_hint: None, None
+    size: self.texture_size[0] + dp(16), dp(20)
+    font_size: dp(11)
+    bold: True
+    color: 1, 1, 1, 1
+    canvas.before:
+        Color:
+            rgba: self.bg_color
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(10)]
+
+<Avatar>:
+    size_hint: None, None
+    size: dp(40), dp(40)
+    bold: True
+    font_size: dp(18)
+    color: 1, 1, 1, 1
+    canvas.before:
+        Color:
+            rgba: self.bg_color
+        Ellipse:
+            pos: self.pos
+            size: self.size
+
+<Pill>:
+    background_normal: ""
+    background_down: ""
+    background_color: 0, 0, 0, 0
+    color: T.TEXT
+    size_hint_y: None
+    height: dp(40)
+    font_size: dp(14)
+    canvas.before:
+        Color:
+            rgba: self.fill if self.state == "normal" else T.PRESSED
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(20)]
+
+<FilterChip>:
+    background_normal: ""
+    background_down: ""
+    background_color: 0, 0, 0, 0
+    size_hint: None, None
+    height: dp(32)
+    width: self.texture_size[0] + dp(28)
+    font_size: dp(13)
+    color: (1, 1, 1, 1) if self.state == "down" else T.MUTED
+    canvas.before:
+        Color:
+            rgba: self.accent if self.state == "down" else T.SURFACE_2
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(16)]
+
+<NavButton>:
+    background_normal: ""
+    background_down: ""
+    background_color: 0, 0, 0, 0
+    allow_no_selection: False
+    font_size: dp(13)
+    color: T.ACCENT if self.state == "down" else T.MUTED
+    bold: self.state == "down"
+
+<Field>:
+    background_normal: ""
+    background_active: ""
+    background_color: T.SURFACE
+    foreground_color: T.TEXT
+    hint_text_color: T.MUTED
+    cursor_color: T.ACCENT
+    padding: dp(12), dp(10)
+    write_tab: False
+
+<Header@BoxLayout>:
+    size_hint_y: None
+    height: dp(56)
+    padding: dp(14), dp(8)
+    spacing: dp(8)
+
+<Shell>:
+    orientation: "vertical"
+    canvas.before:
+        Color:
+            rgba: T.BG
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    ScreenManager:
+        id: sm
+        transition: NoTransition()
+        FeedScreen:
+            name: "feed"
+        RequestsScreen:
+            name: "requests"
+        ChatsScreen:
+            name: "chats"
+        ChatScreen:
+            name: "chat"
+        ReelsScreen:
+            name: "reels"
+        AccountsScreen:
+            name: "accounts"
+        ComposeScreen:
+            name: "compose"
+    BoxLayout:
+        size_hint_y: None
+        height: dp(56)
+        canvas.before:
+            Color:
+                rgba: T.SURFACE
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        NavButton:
+            id: nav_feed
+            text: "Feed"
+            group: "nav"
+            state: "down"
+            on_release: app.go("feed")
+        NavButton:
+            id: nav_requests
+            text: "Requests"
+            group: "nav"
+            on_release: app.go("requests")
+        NavButton:
+            id: nav_chats
+            text: "Chats"
+            group: "nav"
+            on_release: app.go("chats")
+        NavButton:
+            id: nav_reels
+            text: "Reels"
+            group: "nav"
+            on_release: app.go("reels")
+        NavButton:
+            id: nav_accounts
+            text: "Accounts"
+            group: "nav"
+            on_release: app.go("accounts")
+
+<FeedScreen>:
+    FloatLayout:
+        BoxLayout:
+            orientation: "vertical"
+            Header:
+                OneLine:
+                    text: "UnvBloc"
+                    bold: True
+                    font_size: dp(22)
+                Pill:
+                    text: "Refresh"
+                    size_hint_x: None
+                    width: dp(90)
+                    on_release: app.refresh_feed()
+            ScrollView:
+                size_hint_y: None
+                height: dp(44)
+                do_scroll_y: False
+                bar_width: 0
+                BoxLayout:
+                    id: chips
+                    size_hint_x: None
+                    width: self.minimum_width
+                    spacing: dp(6)
+                    padding: dp(12), dp(6)
+            OneLine:
+                id: status
+                muted: True
+                size_hint_y: None
+                height: dp(22)
+                font_size: dp(12)
+                padding_x: dp(14)
+            ScrollView:
+                id: scroll
+                BoxLayout:
+                    id: list
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: self.minimum_height
+                    padding: 0, dp(8), 0, dp(80)
+                    spacing: dp(4)
+        Pill:
+            text: "+ Post"
+            size_hint: None, None
+            size: dp(96), dp(48)
+            fill: T.ACCENT
+            pos_hint: {"right": 0.95, "y": 0.02}
+            on_release: app.go("compose")
+
+<RequestsScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        Header:
+            OneLine:
+                text: "Requests"
+                bold: True
+                font_size: dp(22)
+            Pill:
+                text: "Refresh"
+                size_hint_x: None
+                width: dp(90)
+                on_release: app.refresh_requests()
+        OneLine:
+            id: status
+            muted: True
+            size_hint_y: None
+            height: dp(22)
+            font_size: dp(12)
+            padding_x: dp(14)
+        ScrollView:
+            BoxLayout:
+                id: list
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(4)
+                padding: 0, dp(4), 0, dp(12)
+
+<ChatsScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        Header:
+            OneLine:
+                text: "Chats"
+                bold: True
+                font_size: dp(22)
+            Pill:
+                text: "Refresh"
+                size_hint_x: None
+                width: dp(90)
+                on_release: app.refresh_chats()
+        OneLine:
+            id: status
+            muted: True
+            size_hint_y: None
+            height: dp(22)
+            font_size: dp(12)
+            padding_x: dp(14)
+        ScrollView:
+            BoxLayout:
+                id: list
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(4)
+                padding: 0, dp(4), 0, dp(12)
+
+<ChatScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        Header:
+            Pill:
+                text: "Back"
+                size_hint_x: None
+                width: dp(76)
+                on_release: app.go("chats")
+            OneLine:
+                id: title
+                bold: True
+                font_size: dp(18)
+        ScrollView:
+            id: scroll
+            BoxLayout:
+                id: list
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                padding: 0, dp(8)
+        BoxLayout:
+            size_hint_y: None
+            height: dp(58)
+            padding: dp(8)
+            spacing: dp(8)
+            Field:
+                id: input
+                hint_text: "Message"
+                multiline: False
+                on_text_validate: app.send_message(self.text)
+            Pill:
+                text: "Send"
+                size_hint_x: None
+                width: dp(80)
+                fill: T.ACCENT
+                on_release: app.send_message(input.text)
+
+<ReelsScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        Header:
+            OneLine:
+                text: "Reels"
+                bold: True
+                font_size: dp(22)
+            OneLine:
+                text: "All on/off"
+                muted: True
+                size_hint_x: None
+                width: dp(80)
+                halign: "right"
+                font_size: dp(12)
+            Switch:
+                id: master
+                size_hint_x: None
+                width: dp(96)
+                active: True
+                on_active: app.set_reels_master(self.active)
+        ScrollView:
+            size_hint_y: None
+            height: dp(44)
+            do_scroll_y: False
+            bar_width: 0
+            BoxLayout:
+                id: platforms
+                size_hint_x: None
+                width: self.minimum_width
+                spacing: dp(6)
+                padding: dp(12), dp(6)
+        ScrollView:
+            BoxLayout:
+                id: list
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(4)
+                padding: 0, dp(4), 0, dp(12)
+
+<AccountsScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        Header:
+            OneLine:
+                text: "Accounts"
+                bold: True
+                font_size: dp(22)
+        ScrollView:
+            BoxLayout:
+                id: list
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(4)
+                padding: 0, dp(4), 0, dp(24)
+
+<ComposeScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 0, 0, 0, dp(8)
+        Header:
+            Pill:
+                text: "Back"
+                size_hint_x: None
+                width: dp(76)
+                on_release: app.go("feed")
+            OneLine:
+                text: "New post"
+                bold: True
+                font_size: dp(18)
+        OneLine:
+            text: "Post to"
+            muted: True
+            size_hint_y: None
+            height: dp(22)
+            font_size: dp(12)
+            padding_x: dp(14)
+        ScrollView:
+            size_hint_y: None
+            height: dp(44)
+            do_scroll_y: False
+            bar_width: 0
+            BoxLayout:
+                id: targets
+                size_hint_x: None
+                width: self.minimum_width
+                spacing: dp(6)
+                padding: dp(12), dp(6)
+        BoxLayout:
+            size_hint_y: None
+            height: dp(190)
+            padding: dp(12), dp(6)
+            Field:
+                id: text
+                hint_text: "What's on your mind?"
+                multiline: True
+                on_text: app.on_compose_text(self.text)
+        OneLine:
+            id: counter
+            muted: True
+            size_hint_y: None
+            height: dp(22)
+            halign: "right"
+            font_size: dp(12)
+            padding_x: dp(14)
+        ScrollView:
+            Text:
+                id: results
+                padding: dp(14), dp(4)
+        BoxLayout:
+            size_hint_y: None
+            height: dp(56)
+            padding: dp(12), dp(8)
+            Pill:
+                text: "Post"
+                fill: T.ACCENT
+                on_release: app.submit_post(text.text)
