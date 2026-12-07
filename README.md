@@ -20,7 +20,7 @@ terms, get accounts banned, and put your credentials at risk. UnvBloc does not d
 | **Mastodon** | yes | follow requests (accept/decline) + new followers | yes (direct messages) | yes | **Working** |
 | **Bluesky** | yes | new followers | yes (needs an app password that allows DMs) | yes | **Working** |
 | **Demo** | sample | sample | sample | fake | Working (offline) |
-| Telegram, Reddit, YouTube | | | | | Planned (official APIs exist) |
+| Telegram, Reddit, YouTube, Snapchat | | | | | Planned / limited (official APIs exist) |
 | Facebook, Instagram, WhatsApp | | | | | Only Pages / Business accounts via Meta APIs; personal use not available |
 | X, LinkedIn, TikTok | | | | | Very limited or paid APIs |
 
